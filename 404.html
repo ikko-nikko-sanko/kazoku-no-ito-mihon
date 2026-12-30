@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <!-- The web version is a sample / test version: keep it out of search engines. -->
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="color-scheme" content="light dark" />
+    <!-- No machine translation: the app has its own languages, and translating the page breaks it. -->
+    <meta name="google" content="notranslate" />
+    <meta property="og:title" content="家族の糸 / Family Threads" />
+    <meta property="og:description" content="家族の話や思い出を、声と写真でのこすアプリの見本です。登場する家族は架空の人たちです。" />
+    <title>家族の糸</title>
+    <style id="expo-reset">
+      html,
+      body {
+        height: 100%;
+      }
+      body {
+        overflow: hidden;
+      }
+      #root {
+        display: flex;
+        height: 100%;
+        flex: 1;
+      }
+      /* no single letter alone on the last line; Japanese breaks between phrases where the browser can */
+      [role='heading'],
+      h1,
+      h2 {
+        text-wrap: balance;
+      }
+      :lang(ja) {
+        word-break: auto-phrase;
+      }
+      noscript {
+        display: block;
+        padding: 24px;
+        font: 18px/1.7 sans-serif;
+      }
+    </style>
+  <link rel="icon" href="/kazoku-no-ito-mihon/favicon.ico"/></head>
+
+  <body>
+    <noscript>
+      <p lang="ja">このアプリを開くには、ブラウザの設定で JavaScript をオンにしてください。</p>
+      <p lang="en">To open this app, turn on JavaScript in your browser settings.</p>
+      <p lang="es">Para abrir esta app, activa JavaScript en los ajustes del navegador.</p>
+      <p lang="sv">Slå på JavaScript i webbläsarens inställningar för att öppna appen.</p>
+    </noscript>
+    <div id="root"></div>
+  <script src="/kazoku-no-ito-mihon/_expo/static/js/web/__expo-metro-runtime-ed4c1cfa6193d76fc294130e42bd1916.js" defer></script><script src="/kazoku-no-ito-mihon/_expo/static/js/web/__common-10abcac6d667d61ccbc2ada3520bbf73.js" defer></script><script src="/kazoku-no-ito-mihon/_expo/static/js/web/entry-070f83187c5aba1201ce14e699f86672.js" defer></script>
+</body>
+</html>
