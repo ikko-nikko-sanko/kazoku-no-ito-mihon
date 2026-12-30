@@ -6,24 +6,17 @@
   let lang = [asked, ...(navigator.languages || [])].map((l) => (l || '').slice(0, 2)).find((l) => W[l]) || 'en';
   let theme = 'childhood', tongue = lang;
 
-  // --- letters cut from magazines -------------------------------------------------------------------------------
-  const PAPER = [['#9A3B26', '#FBF8F2'], ['#FDFCF9', '#23211E'], ['#23211E', '#F8F5EF'], ['#D8CDBB', '#23211E'], ['#FDFCF9', '#9A3B26'], ['#8C877E', '#FFFFFF'], ['#E9E3D7', '#23211E']];
-  const FACE = ['600 1em/1.24 var(--serif)', '800 1em/1.24 var(--sans)', '400 1em/1.24 var(--serif)'];
-  function cut(el, text) {
-    el.setAttribute('role', 'img'); el.setAttribute('aria-label', text); el.textContent = '';
-    let n = 0;
-    for (const word of text.split(' ')) {
-      const w = document.createElement('span'); w.className = 'w'; w.setAttribute('aria-hidden', 'true');
-      for (const ch of word) {
-        const i = document.createElement('i'), [bg, ink] = PAPER[(n * 3) % PAPER.length];
-        i.textContent = ch; i.style.cssText = `background:${bg};color:${ink};font:${FACE[n % 3]};--a:${((n * 37) % 11) - 5}deg;--y:${(((n * 53) % 9) - 4) / 60}em`;
-        w.append(i); n++;
-      }
-      el.append(w);
-    }
-    // long names in letters that still fit side by side
-    const long = Math.max(...text.split(' ').map((x) => [...x].length)); el.style.setProperty('--n', long);
-  }
+  // the drawings the app uses for its themes
+  const ICON = {
+    childhood: 'M12 3 L18 10 L12 17 L6 10 Z M12 3 V17 M6 10 H18 M12 17 C12 19 9 18.5 9 21',
+    food: 'M3.5 11.5 H20.5 C20.5 16.5 17 20 12 20 C7 20 3.5 16.5 3.5 11.5 Z M9 8 C8 6.5 10 5.5 9 4 M14 8 C13 6.5 15 5.5 14 4',
+    work: 'M4 8 H20 V19 H4 Z M9 8 V5 H15 V8 M4 13 H20 M12 12 V14.5',
+    love: 'M12 20 C5 15 3 11.5 3 8.5 A4.5 4.5 0 0 1 12 7 A4.5 4.5 0 0 1 21 8.5 C21 11.5 19 15 12 20 Z',
+    parents: 'M8.5 11 A3.5 3.5 0 1 0 8.5 4 A3.5 3.5 0 1 0 8.5 11 M2.5 20 C2.5 15.5 5 13.5 8.5 13.5 C12 13.5 14.5 15.5 14.5 20 M16.5 11.5 A2.8 2.8 0 1 0 16.5 5.9 M17 14 C20 14 21.5 16 21.5 19.5',
+    places: 'M12 21 C7 15.5 5.5 12.5 5.5 9.5 A6.5 6.5 0 0 1 18.5 9.5 C18.5 12.5 17 15.5 12 21 Z M12 12 A2.4 2.4 0 1 0 12 7.2 A2.4 2.4 0 1 0 12 12',
+    handed: 'M4 6 C10 6 8 12 12 12 C16 12 14 18 20 18 M4 8.2 A2.2 2.2 0 1 0 4 3.8 A2.2 2.2 0 1 0 4 8.2 M20 20.2 A2.2 2.2 0 1 0 20 15.8 A2.2 2.2 0 1 0 20 20.2',
+    future: 'M3.5 6 H20.5 V18.5 H3.5 Z M4 6.5 L12 13 L20 6.5',
+  };
 
   // --- questions ------------------------------------------------------------------------------------------------
   function question() {
@@ -32,18 +25,17 @@
     $$('.tongues button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.l === tongue));
   }
   const things = $('.things');
-  Object.keys(Q).forEach((k, n) => {
-    const b = document.createElement('button'); b.type = 'button'; b.dataset.k = k; b.style.setProperty('--a', `${[-6, 4, -3, 7][n % 4]}deg`);
-    b.innerHTML = `<img src="img/${Q[k].thing}.webp" alt="" loading="lazy"><span></span>`; b.onclick = () => { theme = k; question(); }; things.append(b);
+  Object.keys(Q).forEach((k) => {
+    const b = document.createElement('button'); b.type = 'button'; b.dataset.k = k;
+    b.innerHTML = `<i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${ICON[k]}"/></svg></i><span></span>`; b.onclick = () => { theme = k; question(); }; things.append(b);
   });
   for (const l in NAMES) { const b = document.createElement('button'); b.type = 'button'; b.dataset.l = l; b.lang = l; b.textContent = NAMES[l]; b.onclick = () => { tongue = l; question(); }; $('.tongues').append(b); }
 
   // --- language -------------------------------------------------------------------------------------------------
-  const SHOTS = ['tree', 'ask', 'timeline'], CAPTION = [0, 2, 3];
+  const SHOTS = ['tree', 'ask', 'map'], CAPTION = [0, 2, 4];
   function speak(l) {
     lang = tongue = l; const w = W[l]; document.documentElement.lang = l; document.title = w.title;
     $$('[data-t]').forEach((e) => { e.innerHTML = w[e.dataset.t]; });
-    $$('[data-cut]').forEach((e) => cut(e, w[e.dataset.cut]));
     $$('[data-label]').forEach((e) => e.setAttribute('aria-label', w[e.dataset.label].replace(/<br>/g, ' ')));
     $$('.things button').forEach((b) => { $('span', b).textContent = w.themes[b.dataset.k]; });
     $$('.langs button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.lang === l));
