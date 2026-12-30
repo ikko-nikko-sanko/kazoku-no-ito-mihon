@@ -6,9 +6,8 @@
 <meta name="robots" content="noindex, nofollow">
 <title>家族の糸</title>
 <meta name="description" content="家族の話や思い出を、声と写真で残すアプリです。">
-<meta name="theme-color" content="#F3EEE5">
+<meta name="theme-color" content="#F1EFEA">
 <link rel="icon" href="img/icon.png">
-<link rel="preload" as="image" href="img/kenta.webp">
 <link rel="stylesheet" href="style.css">
 <script>document.documentElement.classList.add('js')</script>
 </head>
@@ -22,7 +21,7 @@
 </header>
 
 <main id="main">
-<svg class="thread" aria-hidden="true"><path class="ghost"/><path class="live"/></svg>
+<svg class="thread" aria-hidden="true"></svg>
 
 <section class="hero">
   <div class="say">
@@ -32,12 +31,11 @@
     <a class="label" href="../" data-t="cta">見本を触ってみる</a>
     <p class="free" data-t="free">登録なし・ブラウザで動きます</p>
   </div>
-  <div class="group" aria-hidden="true">
-    <img class="t g-greens" src="img/greens.webp" alt=""><img class="t g-blue" src="img/bluebell.webp" alt="">
-    <img class="p g-shoichi" src="img/shoichi.webp" alt=""><img class="p g-elena" src="img/elena.webp" alt=""><img class="p g-makoto" src="img/makoto.webp" alt=""><img class="p g-haruko" src="img/haruko.webp" alt="">
-    <img class="p g-astrid" src="img/astrid.webp" alt=""><img class="p g-yoshiko" src="img/yoshiko.webp" alt=""><img class="p g-kenta" src="img/kenta.webp" alt=""><img class="p g-lucia" src="img/lucia.webp" alt=""><img class="p g-sora" src="img/sora.webp" alt="">
-    <img class="t g-radio" src="img/radio.webp" alt=""><img class="t g-bun" src="img/bun.webp" alt="">
+  <div class="kin" aria-hidden="true">
+    <svg></svg>
+    <span class="face k-makoto" data-who="makoto"><img src="img/face/makoto.webp" alt=""></span><span class="face k-haruko" data-who="haruko"><img src="img/face/haruko.webp" alt=""></span><span class="face k-elena" data-who="elena"><img src="img/face/elena.webp" alt=""></span><span class="face k-miguel" data-who="miguel"><img src="img/face/miguel.webp" alt=""></span><span class="face k-kenta" data-who="kenta"><img src="img/face/kenta.webp" alt=""></span><span class="face k-lucia" data-who="lucia"><img src="img/face/lucia.webp" alt=""></span><span class="face k-sora" data-who="sora"><img src="img/face/sora.webp" alt=""></span>
   </div>
+  <div class="cloth" aria-hidden="true"><canvas></canvas></div>
 </section>
 
 <section class="fade">
@@ -58,8 +56,8 @@
     <div class="things" role="group" data-label="askH"></div>
   </div>
   <div class="ask-r">
-    <img class="teller" src="img/yoshiko.webp" alt="" loading="lazy">
-    <div class="sheet"><span class="tape"></span>
+    <span class="face teller" data-who="yoshiko"><img src="img/face/yoshiko.webp" alt="" loading="lazy"></span>
+    <div class="sheet">
       <p class="q" aria-live="polite"></p>
       <div class="tongues" role="group" data-label="tongue"></div>
     </div>
@@ -89,11 +87,12 @@
 <section class="line">
   <div class="lead"><h2 data-t="lineH">シナモンロールは、1958年から。</h2><p class="under" data-t="lineP">ひとりの話に、別の人の話がつながって、家族だけの糸になります。</p></div>
   <ol class="years">
-    <li><span class="stand"><img class="who w-ingrid" src="img/ingrid.webp" alt="" loading="lazy"><span class="print snap"><img src="img/cinnamon_0b.webp" alt="" loading="lazy"></span></span><b class="tick" data-t="y1">1958</b><h3 data-t="n1">イングリッド</h3><p data-t="s1">婦人雑誌に載った、バター多めのシナモンロール。</p></li>
-    <li><span class="stand"><img class="who w-astrid" src="img/astrid.webp" alt="" loading="lazy"><span class="print snap"><img src="img/cinnamon_1a.webp" alt="" loading="lazy"></span></span><b class="tick" data-t="y2">1975</b><h3 data-t="n2">アストリッド</h3><p data-t="s2">レシピを書き写して、マドリードへ。</p></li>
-    <li><span class="stand"><img class="who w-lucia" src="img/lucia.webp" alt="" loading="lazy"><span class="print snap"><img src="img/cinnamon_3a.webp" alt="" loading="lazy"></span></span><b class="tick" data-t="y3">今</b><h3 data-t="n3">ルシア</h3><p data-t="s3">カルダモンを少し足して、そらと焼く。</p></li>
-    <li class="next"><span class="stand"><img class="who w-sora" src="img/sora.webp" alt="" loading="lazy"><span class="snap empty"></span></span><b class="tick" data-t="y4">いつか</b><h3 data-t="n4">そら</h3><p data-t="s4">まだ空いています。いつか一緒に焼いた日を、ここに。</p></li>
+    <li><span class="stand"><span class="face " data-who="ingrid"><img src="img/face/ingrid.webp" alt="" loading="lazy"></span><span class="print snap"><img src="img/cinnamon_0b.webp" alt="" loading="lazy"></span></span><b class="tick" data-t="y1">1958</b><h3 data-t="n1">イングリッド</h3><p data-t="s1">婦人雑誌に載った、バター多めのシナモンロール。</p></li>
+    <li><span class="stand"><span class="face " data-who="astrid"><img src="img/face/astrid.webp" alt="" loading="lazy"></span><span class="print snap"><img src="img/cinnamon_1a.webp" alt="" loading="lazy"></span></span><b class="tick" data-t="y2">1975</b><h3 data-t="n2">アストリッド</h3><p data-t="s2">レシピを書き写して、マドリードへ。</p></li>
+    <li><span class="stand"><span class="face " data-who="lucia"><img src="img/face/lucia.webp" alt="" loading="lazy"></span><span class="print snap"><img src="img/cinnamon_3a.webp" alt="" loading="lazy"></span></span><b class="tick" data-t="y3">今</b><h3 data-t="n3">ルシア</h3><p data-t="s3">カルダモンを少し足して、そらと焼く。</p></li>
+    <li class="next"><span class="stand"><span class="face " data-who="sora"><img src="img/face/sora.webp" alt="" loading="lazy"></span><span class="snap empty"></span></span><b class="tick" data-t="y4">いつか</b><h3 data-t="n4">そら</h3><p data-t="s4">まだ空いています。いつか一緒に焼いた日を、ここに。</p></li>
   </ol>
+  <div class="cloth" aria-hidden="true"><canvas></canvas></div>
 </section>
 
 <section class="screens">
@@ -103,7 +102,7 @@
 </section>
 
 <section class="safe">
-  <div class="sheet"><span class="tape"></span>
+  <div class="sheet">
     <h2 data-t="safeH">家族の話は、家族のもの。</h2>
     <ul><li data-t="safe1">話も写真も録音も、暗号にして端末に保管します。</li><li data-t="safe2">アプリを運営する私たちも、中身を読めません。</li><li data-t="safe3">見せる相手と、見せる内容は、自分で選びます。</li></ul>
   </div>
@@ -113,7 +112,8 @@
   <h2 data-t="endH">今日は、だれに聞きますか？</h2>
   <a class="label" href="../" data-t="cta">見本を触ってみる</a>
   <p class="small" data-t="endP">アプリは開発中です。見本は、登録なしでブラウザで動きます。</p>
-  <div class="pair" aria-hidden="true"><img class="p e-shoichi" src="img/shoichi.webp" alt="" loading="lazy"><img class="p e-fumi" src="img/fumi.webp" alt="" loading="lazy"><img class="p e-aoi" src="img/aoi.webp" alt="" loading="lazy"><img class="p e-kenta" src="img/kenta.webp" alt="" loading="lazy"><img class="p e-haruko" src="img/haruko.webp" alt="" loading="lazy"><img class="t e-cake" src="img/cake.webp" alt="" loading="lazy"><img class="t e-plant" src="img/plant.webp" alt="" loading="lazy"></div>
+  <div class="row" aria-hidden="true"><span class="face " data-who="shoichi"><img src="img/face/shoichi.webp" alt="" loading="lazy"></span><span class="face " data-who="fumi"><img src="img/face/fumi.webp" alt="" loading="lazy"></span><span class="face " data-who="aoi"><img src="img/face/aoi.webp" alt="" loading="lazy"></span><span class="face " data-who="kenta"><img src="img/face/kenta.webp" alt="" loading="lazy"></span><span class="face " data-who="sora"><img src="img/face/sora.webp" alt="" loading="lazy"></span><span class="face " data-who="lucia"><img src="img/face/lucia.webp" alt="" loading="lazy"></span><span class="face " data-who="astrid"><img src="img/face/astrid.webp" alt="" loading="lazy"></span></div>
+  <div class="cloth" aria-hidden="true"><canvas></canvas></div>
 </section>
 </main>
 <footer>
@@ -121,6 +121,7 @@
   <details><summary data-t="by">写真を撮った人</summary><p class="credits"></p></details>
 </footer>
 <script src="words.js"></script>
+<script src="yarn.js"></script>
 <script src="page.js"></script>
 </body>
 </html>
